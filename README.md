@@ -2,13 +2,17 @@
 
 **One wrist camera, two SO-101 arms, 51 human demonstrations.** I used the leader arm to teach a follower to pick up a small object and place it in a container. Then I fine-tuned the action expert of π0.5 on those recordings, keeping the entire vision-language model frozen.
 
-[简体中文](README.zh-CN.md) · [Record](docs/RECORDING.md) · [Train](docs/TRAINING.md) · [Dataset on Hugging Face](docs/DATASET.md) · [Hardware demo](#hardware-demo)
+[简体中文](README.zh-CN.md) · [Public dataset on Hugging Face](https://huggingface.co/datasets/Appendix41/so101-wrist-teleop-full) · [Record](docs/RECORDING.md) · [Train](docs/TRAINING.md) · [Dataset guide](docs/DATASET.md) · [Hardware demo](#hardware-demo)
 
 ![Recorded episode durations and held-out validation loss across ten checkpoints](docs/assets/run.png)
 
 | Recorded on hardware | Seen by the policy | Predicted per observation |
 | :--- | :--- | :--- |
 | 51 demonstrations · 26,261 frames · 30 fps | One wrist RGB frame, six measured joint positions, task text | 50 sets of six absolute joint targets, about 1.67 s |
+
+## Dataset
+
+The complete LeRobot v3.0 dataset is [publicly available on Hugging Face](https://huggingface.co/datasets/Appendix41/so101-wrist-teleop-full): 51 human demonstrations, 26,261 frames, wrist-camera videos and joint trajectories. Episodes `0–44` are the training split used in the experiment; `45–50` are held out for validation. The fine-tuned model weights are not published.
 
 ## Hardware demo
 
@@ -41,7 +45,7 @@ Open `http://127.0.0.1:8879`. This preview uses a temporary dataset and cannot c
 | :--- | :--- |
 | Calibrated arms → real recordings | [Hardware setup and recording](docs/RECORDING.md) |
 | Local dataset → CPU preflight → trained checkpoint | [Training and reproduction](docs/TRAINING.md) |
-| Selected episodes → private Hugging Face dataset | [Export, review and publish](docs/DATASET.md) |
+| Public dataset and publishing another export | [Open the dataset](https://huggingface.co/datasets/Appendix41/so101-wrist-teleop-full) · [Export guide](docs/DATASET.md) |
 
 This Git repository contains the recorder, training recipe, numerical results and export tools. The demonstrations and fine-tuned weights are **not bundled or published here**.
 

@@ -2,13 +2,17 @@
 
 **一台腕部相机、一对 SO-101 主从臂、51 条人工示范。** 我用主臂遥操作从臂，演示如何把一个小物体拾起并放进容器，再用这批数据微调原版 π0.5。视觉语言模型（VLM）全部冻结，只更新动作部分。
 
-[English](README.md) · [遥操采集](docs/RECORDING.md) · [训练复现](docs/TRAINING.md) · [发布数据到 Hugging Face](docs/DATASET.md) · [真机演示](#真机演示)
+[English](README.md) · [Hugging Face 公开数据集](https://huggingface.co/datasets/Appendix41/so101-wrist-teleop-full) · [遥操采集](docs/RECORDING.md) · [训练复现](docs/TRAINING.md) · [数据发布说明](docs/DATASET.md) · [真机演示](#真机演示)
 
 ![左图为每条遥操示范的时长，右图为十个检查点的离线验证损失](docs/assets/run.png)
 
 | 采集规模 | 策略一次看什么 | 策略一次学什么 |
 | :--- | :--- | :--- |
 | 51 条 · 26,261 帧 · 30 fps | 1 张腕部 RGB 图、6 个关节实测位置、任务文字 | 未来 50 步的 6 轴关节目标，约 1.67 秒 |
+
+## 数据集
+
+完整的 LeRobot v3.0 数据集已[公开发布到 Hugging Face](https://huggingface.co/datasets/Appendix41/so101-wrist-teleop-full)，包含 51 条人工示范、26,261 帧腕部相机视频和关节轨迹。实验中第 `0–44` 条用于训练，第 `45–50` 条留作验证。微调后的模型权重尚未发布。
 
 ## 真机演示
 
@@ -35,7 +39,7 @@
 | :--- | :--- |
 | 用自己的主从臂采集 | [标定路径、跟随、录制与删除](docs/RECORDING.md) |
 | 用自己的数据训练 | [CPU 预检、权重准备和单卡训练](docs/TRAINING.md) |
-| 分享几条或全部数据 | [导出独立副本、私有上传与读回](docs/DATASET.md) |
+| 获取公开数据或发布其他数据副本 | [Hugging Face 完整数据集](https://huggingface.co/datasets/Appendix41/so101-wrist-teleop-full) · [数据发布说明](docs/DATASET.md) |
 
 仓库包含采集器、训练代码、汇总指标和数据发布工具；**不包含原始录像或微调权重**。
 
