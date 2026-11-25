@@ -1,0 +1,7 @@
+# Install a matching CUDA torch/torchvision pair first; see docs/TRAINING.md.
+lerobot[training,pi,feetech] @ git+https://github.com/huggingface/lerobot.git@4aaff99be4a1d81568c08c8f0296b41b40c99ec4
+transformers==5.5.4
+huggingface_hub==1.33.0
+datasets==4.8.5
+pyarrow==26.0.1
+av==15.1.0

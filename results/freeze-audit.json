@@ -1,0 +1,18 @@
+{
+  "trainable_parameters": 430098464,
+  "trainable_by_module": {
+    "gemma_expert": 427932672,
+    "action_in_proj": 33792,
+    "action_out_proj": 32800,
+    "time_mlp_in": 1049600,
+    "time_mlp_out": 1049600
+  },
+  "vlm_trainable": 0,
+  "vlm_in_optimizer": 0,
+  "optimizer_tensors": 208,
+  "first_update": {
+    "expert_tensors_with_grad": 208,
+    "vlm_grad_tensors": 0,
+    "vlm_changed_versions": 0
+  }
+}
