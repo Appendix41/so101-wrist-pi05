@@ -1,54 +1,37 @@
 # SO-101 Wrist Policy
 
-**One wrist camera, two SO-101 arms, 51 human demonstrations.** I used the leader arm to teach a follower to pick up a small object and place it in a container. Then I fine-tuned the action expert of π0.5 on those recordings, keeping the entire vision-language model frozen.
+A single wrist camera guides an SO-101 through pick-and-place. The π0.5 action expert is fine-tuned on 51 leader–follower demonstrations; the vision-language model stays frozen.
 
-[简体中文](README.zh-CN.md) · [Public dataset on Hugging Face](https://huggingface.co/datasets/Appendix41/so101-wrist-teleop-full) · [Record](docs/RECORDING.md) · [Train](docs/TRAINING.md) · [Dataset guide](docs/DATASET.md) · [Hardware demo](#hardware-demo)
-
-![Recorded episode durations and held-out validation loss across ten checkpoints](docs/assets/run.png)
-
-| Recorded on hardware | Seen by the policy | Predicted per observation |
-| :--- | :--- | :--- |
-| 51 demonstrations · 26,261 frames · 30 fps | One wrist RGB frame, six measured joint positions, task text | 50 sets of six absolute joint targets, about 1.67 s |
-
-## Dataset
-
-The complete LeRobot v3.0 dataset is [publicly available on Hugging Face](https://huggingface.co/datasets/Appendix41/so101-wrist-teleop-full): 51 human demonstrations, 26,261 frames, wrist-camera videos and joint trajectories. Episodes `0–44` are the training split used in the experiment; `45–50` are held out for validation. The fine-tuned model weights are not published.
+[简体中文](README.zh-CN.md) · [Dataset on Hugging Face](https://huggingface.co/datasets/Appendix41/so101-wrist-teleop-full) · [Recording setup](docs/RECORDING.md) · [Training recipe](docs/TRAINING.md)
 
 ## Hardware demo
 
-<!-- REAL-ROBOT-DEMO: replace the note below with the reviewed policy video. -->
-> **Video pending.** This space is reserved for an autonomous rollout on the physical follower arm. The recordings used for training are human teleoperation, not policy rollouts.
+| Robot · 01 | Robot · 02 | Robot · 03 |
+| :---: | :---: | :---: |
+| [![SO-101 picking and placing an object, first recording](media/loops/rollout-01.webp)](media/clips/rollout-01.mp4) | [![Second recording, close view of the gripper](media/loops/rollout-02.webp)](media/clips/rollout-02.mp4) | [![Third recording, view over the workbench](media/loops/rollout-03.webp)](media/clips/rollout-03.mp4) |
+| **Robot · 04** | **Robot · 05** | **Wrist camera · Web monitor** |
+| [![Fourth recording of the arm grasping and placing](media/loops/rollout-04.webp)](media/clips/rollout-04.mp4) | [![Fifth recording of the arm moving the object into the container](media/loops/rollout-05.webp)](media/clips/rollout-05.mp4) | [![Wrist-camera feed during policy execution on the web monitor](media/loops/policy-monitor.webp)](media/clips/policy-monitor.mp4) |
 
-## How it was trained
+*Previews at 2× · [Full-length, real-time videos](media/README.md)*
 
-1. **Collect.** A local [browser station](station/) separates the 60 Hz target control loop from wrist capture and episode writing. The operator can save, discard, review and delete demonstrations. The dataset stores measured follower state and the positions actually **commanded** to it.
-2. **Split.** Entire episodes `0–44` were used for training (23,492 frames); `45–50` were held out (2,769). State and action normalization uses only the training episodes. Each validation pass samples 64 fixed positions per held-out episode.
-3. **Fit.** Start from [`lerobot/pi05_base`](https://huggingface.co/lerobot/pi05_base). Train the action transformer, its input/output projections and time MLPs with flow matching. No LoRA. The first optimizer step saw gradients in all 208 action tensors and none in the VLM. [Freeze audit](results/freeze-audit.json)
+## Teleoperation
 
-| Steps | Batch | Optimizer | Learning rate | Precision |
-| ---: | ---: | :--- | :--- | :--- |
-| 5,000 | 8 | AdamW | 500-step warmup; `2.5e-5` peak, `2.5e-6` final | FP32 parameters, BF16 compute |
+| Leader → follower | Wrist-camera recorder |
+| :---: | :---: |
+| [<img src="media/loops/teleoperation.webp" width="336" alt="An operator moves the leader arm while the follower grasps">](media/clips/teleoperation.mp4) | [<img src="media/screens/teleop-recorder.png" width="336" alt="Teleoperation recording interface">](media/screens/teleop-recorder.png) |
 
-**Offline result:** validation loss was **0.0678** at step 500 and **0.0470** at step 5,000. The [ten checkpoints](results/validation.csv) are one run, not ten independent trials. Data was collected with the object on the right of the container. Performance in other layouts, on other objects, and the hardware success rate are not established here.
+| Policy console | Recorded episodes |
+| :---: | :---: |
+| [<img src="media/screens/policy-console.png" width="336" alt="Wrist-camera monitor and policy controls">](media/screens/policy-console.png) | [<img src="media/screens/episode-library.png" width="336" alt="Saved episodes with durations and frame counts">](media/screens/episode-library.png) |
 
-## Try it
+## Data and training
 
-After the [environment setup](docs/TRAINING.md#environment), preview the recorder using two generated test episodes:
-
-```bash
-python station/preview_catalog.py 8879
-```
-
-Open `http://127.0.0.1:8879`. This preview uses a temporary dataset and cannot connect to hardware. For your own experiment:
-
-| Step | Entry point |
+| Dataset | Experiment |
 | :--- | :--- |
-| Calibrated arms → real recordings | [Hardware setup and recording](docs/RECORDING.md) |
-| Local dataset → CPU preflight → trained checkpoint | [Training and reproduction](docs/TRAINING.md) |
-| Public dataset and publishing another export | [Open the dataset](https://huggingface.co/datasets/Appendix41/so101-wrist-teleop-full) · [Export guide](docs/DATASET.md) |
+| [51 episodes · 26,261 frames](https://huggingface.co/datasets/Appendix41/so101-wrist-teleop-full) | Episodes `0–44` train; `45–50` validation |
+| Wrist RGB · 640 × 480 · 30 fps | Six joint positions → 50 six-joint targets |
+| [`lerobot/pi05_base`](https://huggingface.co/lerobot/pi05_base) | Action expert only · 5,000 steps · batch 8 |
 
-This Git repository contains the recorder, training recipe, numerical results and export tools. The demonstrations and fine-tuned weights are **not bundled or published here**.
+[Load the dataset](docs/DATASET.md) · [Training curve](docs/assets/run.png) · [Validation loss](results/validation.csv) · [Freeze audit](results/freeze-audit.json)
 
-### Upstream
-
-[Hugging Face LeRobot](https://github.com/huggingface/lerobot) provides the dataset and policy implementation. [Physical Intelligence openpi](https://github.com/Physical-Intelligence/openpi) documents the π model family; [TheRobotStudio SO-ARM100](https://github.com/TheRobotStudio/SO-ARM100) documents the SO-101 hardware. Recorder icons: [Lucide](third_party/LUCIDE-LICENSE).
+Built with [LeRobot](https://github.com/huggingface/lerobot), [π0.5](https://github.com/Physical-Intelligence/openpi) and [SO-101 hardware](https://github.com/TheRobotStudio/SO-ARM100). Interface icons: [Lucide](third_party/LUCIDE-LICENSE).

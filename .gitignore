@@ -18,6 +18,7 @@ calibration/
 *.log
 *.parquet
 *.mp4
+!/media/clips/*.mp4
 *.mov
 *.safetensors
 *.pt
