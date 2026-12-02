@@ -16,7 +16,7 @@ A single wrist camera guides an SO-101 through pick-and-place. The π0.5 action 
 
 ## Teleoperation Demo
 
-<p align="center"><a href="media/clips/teleoperation.mp4"><img src="media/loops/teleoperation.webp" width="720" alt="Leader arm teleoperating the follower"></a></p>
+<p align="center"><a href="media/clips/teleoperation.mp4"><img src="media/loops/teleoperation.webp" width="480" alt="Leader arm teleoperating the follower"></a></p>
 
 ## Interface Screenshots
 
@@ -24,7 +24,7 @@ A single wrist camera guides an SO-101 through pick-and-place. The π0.5 action 
 
 <p align="center"><a href="media/screens/policy-console.png"><img src="media/screens/policy-console.png" width="800" alt="Policy console"></a></p>
 
-### Wrist-Camera Recorder
+### Wrist-Camera Recorder · [Startup guide](docs/RECORDING.md)
 
 <p align="center"><a href="media/screens/teleop-recorder.png"><img src="media/screens/teleop-recorder.png" width="800" alt="Wrist-camera teleoperation recorder"></a></p>
 

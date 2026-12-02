@@ -16,7 +16,7 @@ SO-101 通过一台腕部相机定位物体、抓取并放入容器。用主从�
 
 ## 遥操作演示
 
-<p align="center"><a href="media/clips/teleoperation.mp4"><img src="media/loops/teleoperation.webp" width="720" alt="主臂遥操从臂抓取"></a></p>
+<p align="center"><a href="media/clips/teleoperation.mp4"><img src="media/loops/teleoperation.webp" width="480" alt="主臂遥操从臂抓取"></a></p>
 
 ## 界面截图
 
@@ -24,7 +24,7 @@ SO-101 通过一台腕部相机定位物体、抓取并放入容器。用主从�
 
 <p align="center"><a href="media/screens/policy-console.png"><img src="media/screens/policy-console.png" width="800" alt="模型操控台"></a></p>
 
-### 腕部相机采集台
+### 腕部相机采集台 · [启动说明](docs/RECORDING.md)
 
 <p align="center"><a href="media/screens/teleop-recorder.png"><img src="media/screens/teleop-recorder.png" width="800" alt="腕部相机遥操采集台"></a></p>
 
