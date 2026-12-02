@@ -14,15 +14,23 @@ A single wrist camera guides an SO-101 through pick-and-place. The π0.5 action 
 
 *Previews at 2× · [Full-length, real-time videos](media/README.md)*
 
-## Teleoperation
+## Teleoperation Demo
 
-| Leader → follower | Wrist-camera recorder |
-| :---: | :---: |
-| [<img src="media/loops/teleoperation.webp" width="336" alt="An operator moves the leader arm while the follower grasps">](media/clips/teleoperation.mp4) | [<img src="media/screens/teleop-recorder.png" width="336" alt="Teleoperation recording interface">](media/screens/teleop-recorder.png) |
+<p align="center"><a href="media/clips/teleoperation.mp4"><img src="media/loops/teleoperation.webp" width="720" alt="Leader arm teleoperating the follower"></a></p>
 
-| Policy console | Recorded episodes |
-| :---: | :---: |
-| [<img src="media/screens/policy-console.png" width="336" alt="Wrist-camera monitor and policy controls">](media/screens/policy-console.png) | [<img src="media/screens/episode-library.png" width="336" alt="Saved episodes with durations and frame counts">](media/screens/episode-library.png) |
+## Interface Screenshots
+
+### Policy Console
+
+<p align="center"><a href="media/screens/policy-console.png"><img src="media/screens/policy-console.png" width="800" alt="Policy console"></a></p>
+
+### Wrist-Camera Recorder
+
+<p align="center"><a href="media/screens/teleop-recorder.png"><img src="media/screens/teleop-recorder.png" width="800" alt="Wrist-camera teleoperation recorder"></a></p>
+
+### Recorded Episodes
+
+<p align="center"><a href="media/screens/episode-library.png"><img src="media/screens/episode-library.png" width="800" alt="Recorded episode list"></a></p>
 
 ## Data and training
 

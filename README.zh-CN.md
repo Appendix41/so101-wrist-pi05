@@ -14,15 +14,23 @@ SO-101 通过一台腕部相机定位物体、抓取并放入容器。用主从�
 
 *循环预览为 2 倍速 · [完整原速视频](media/README.md)*
 
-## 遥操作
+## 遥操作演示
 
-| 主臂控制从臂 | 腕部相机采集台 |
-| :---: | :---: |
-| [<img src="media/loops/teleoperation.webp" width="336" alt="操作者移动主臂，从臂跟随抓取">](media/clips/teleoperation.mp4) | [<img src="media/screens/teleop-recorder.png" width="336" alt="遥操采集界面与主从臂状态">](media/screens/teleop-recorder.png) |
+<p align="center"><a href="media/clips/teleoperation.mp4"><img src="media/loops/teleoperation.webp" width="720" alt="主臂遥操从臂抓取"></a></p>
 
-| 模型监控台 | 已录数据 |
-| :---: | :---: |
-| [<img src="media/screens/policy-console.png" width="336" alt="腕部相机画面与模型执行控制台">](media/screens/policy-console.png) | [<img src="media/screens/episode-library.png" width="336" alt="每条示范的时长、帧数及任务">](media/screens/episode-library.png) |
+## 界面截图
+
+### 模型操控台
+
+<p align="center"><a href="media/screens/policy-console.png"><img src="media/screens/policy-console.png" width="800" alt="模型操控台"></a></p>
+
+### 腕部相机采集台
+
+<p align="center"><a href="media/screens/teleop-recorder.png"><img src="media/screens/teleop-recorder.png" width="800" alt="腕部相机遥操采集台"></a></p>
+
+### 已录数据
+
+<p align="center"><a href="media/screens/episode-library.png"><img src="media/screens/episode-library.png" width="800" alt="已录数据列表"></a></p>
 
 ## 数据与训练
 
