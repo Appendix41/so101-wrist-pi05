@@ -1,0 +1,82 @@
+{
+  "train_episodes": 18,
+  "train_rows": 665,
+  "validation_rows": 195,
+  "updates": 1000,
+  "actor_updates": 500,
+  "batch_size": 64,
+  "seed": 42,
+  "initial": {
+    "actor_reference_rmse": 0.6481460928916931,
+    "actor_reference_abs_p95": 1.1641594171524048,
+    "terminal_q": [
+      {
+        "episode": 1,
+        "reward": 1,
+        "q": -0.1216142550110817,
+        "target": 0.9135172474836408
+      },
+      {
+        "episode": 3,
+        "reward": 1,
+        "q": -0.10711769014596939,
+        "target": 0.9135172474836408
+      },
+      {
+        "episode": 9,
+        "reward": 0,
+        "q": -0.11922695487737656,
+        "target": 0.0
+      },
+      {
+        "episode": 10,
+        "reward": 0,
+        "q": -0.10669123381376266,
+        "target": 0.0
+      },
+      {
+        "episode": 15,
+        "reward": 0,
+        "q": -0.11192388087511063,
+        "target": 0.0
+      }
+    ]
+  },
+  "final": {
+    "actor_reference_rmse": 0.15607775747776031,
+    "actor_reference_abs_p95": 0.29661062359809875,
+    "terminal_q": [
+      {
+        "episode": 1,
+        "reward": 1,
+        "q": 0.21900209784507751,
+        "target": 0.9135172474836408
+      },
+      {
+        "episode": 3,
+        "reward": 1,
+        "q": 0.31697219610214233,
+        "target": 0.9135172474836408
+      },
+      {
+        "episode": 9,
+        "reward": 0,
+        "q": 0.33145904541015625,
+        "target": 0.0
+      },
+      {
+        "episode": 10,
+        "reward": 0,
+        "q": 0.45143818855285645,
+        "target": 0.0
+      },
+      {
+        "episode": 15,
+        "reward": 0,
+        "q": 1.0751187801361084e-05,
+        "target": 0.0
+      }
+    ]
+  },
+  "elapsed_s": 6.992961711715907
+}

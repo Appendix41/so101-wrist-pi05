@@ -43,3 +43,26 @@ A single wrist camera guides an SO-101 through pick-and-place. The π0.5 action 
 [Load the dataset](docs/DATASET.md) · [Training curve](docs/assets/run.png) · [Validation loss](results/validation.csv) · [Freeze audit](results/freeze-audit.json)
 
 Built with [LeRobot](https://github.com/huggingface/lerobot), [π0.5](https://github.com/Physical-Intelligence/openpi) and [SO-101 hardware](https://github.com/TheRobotStudio/SO-ARM100). Interface icons: [Lucide](third_party/LUCIDE-LICENSE).
+
+## V2 · RL Token and Real-Time Chunking (RTC)
+
+The fine-tuned π0.5 can lift an upright candy even when the gripper closes near one end. We kept π0.5 for approach and placement and handed the final alignment, closure and first lift to an RL Token actor. A trial scores **1 when the first grasp lands in the middle third of the candy’s long axis and holds it up for about one second**.
+
+| Upright candy · RTC off | First middle grasp held | Rate | Evidence |
+| :--- | ---: | ---: | :--- |
+| Fine-tuned π0.5 baseline | 11 / 17 | 64.7% | Individual labels. The other six grasps held the candy by an end. |
+| π0.5 + RL Token | 15 / 17 | 88.2% | Operator-reported hardware total. Five preserved handover records have no individual scores. |
+
+Across 17 attempts per policy, the actor achieved **four more first middle grasps, a gain of 23.5 percentage points**. Scoring ends at the first lift attempt, before placement in the container.
+
+### Training the RL Token
+
+1. **Start from the V1 checkpoint.** Freeze the vision-language model and action expert from step 5,000 of the π0.5 fine-tune.
+2. **Learn a visual representation from the original demonstrations.** Use episodes `0–44` to compress 256 wrist-image features per frame into one 2,048-dimensional RL token and reconstruct the features. On episodes `45–50`, reconstruction MSE fell from `0.4703` at step 500 to `0.3990` at step 2,000.
+3. **Learn grasp actions from new scored trials.** Let frozen π0.5 run 23 grasps and mark final alignment through the first lift. A middle grasp held earns `1`, and an end grasp, miss or slip earns `0`. Split by whole trial into 18 for training and five for validation, yielding 665 and 195 replay transitions. The actor takes the visual token, six measured joint positions and a ten-step π0.5 reference. Offline training used 1,000 twin-Q updates and 500 actor updates.
+
+The operator switches to the actor and back on hardware. Optional smoothing starts from the last command sent and releases as soon as the new policy target is reached. The 23 training and validation trials are archived separately from the 17 baseline evaluation trials. [Training commands, replay and validation results](v2/README.md) · [Dataset by purpose](https://huggingface.co/datasets/Appendix41/so101-wrist-teleop-full/tree/v2/v2)
+
+### Real-Time Chunking
+
+The base π0.5 can also run with guided RTC. The arm streams a 50-step chunk at 30 Hz and normally starts the next prediction with 30 steps left. The model conditions on the remaining normalized actions and estimated delay. When the prediction arrives, the runner skips as many steps as the arm actually executed. One hardware handoff estimated 11 steps, executed 15, and started the new chunk at step 16. RTC was off for the grasp comparison. [RTC implementation](v2/rtc.py) · [Hardware chunk timings](https://huggingface.co/datasets/Appendix41/so101-wrist-teleop-full/blob/v2/v2/rtc/chunks.csv)
