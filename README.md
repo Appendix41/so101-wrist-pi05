@@ -22,7 +22,7 @@ A single wrist camera guides an SO-101 through pick-and-place. The π0.5 action 
 
 ### Policy Console
 
-<p align="center"><a href="media/screens/policy-console.png"><img src="media/screens/policy-console.png" width="800" alt="Policy console"></a></p>
+<p align="center"><a href="media/screens/policy-console.png"><img src="media/screens/policy-console.png" width="800" alt="SO-101 policy console with the wrist-camera view and handover buttons on the left, and policy and run-mode controls on the right"></a></p>
 
 ### Wrist-Camera Recorder · [Startup guide](docs/RECORDING.md)
 
@@ -75,7 +75,15 @@ The operator reviewed all five wrist-camera replays and marked the first four gr
 2. **Learn a visual representation from the original demonstrations.** Use episodes `0–44` to compress 256 wrist-image features per frame into one 2,048-dimensional RL token and reconstruct the features. On episodes `45–50`, reconstruction MSE fell from `0.4703` at step 500 to `0.3990` at step 2,000.
 3. **Learn grasp actions from new scored trials.** Let frozen π0.5 run 23 grasps and mark final alignment through the first lift. A middle grasp held earns `1`, and an end grasp, miss or slip earns `0`. Split by whole trial into 18 for training and five for validation, yielding 665 and 195 replay transitions. The actor takes the visual token, six measured joint positions and a ten-step π0.5 reference. Offline training used 1,000 twin-Q updates and 500 actor updates.
 
-The operator switches to the actor and back on hardware. Optional smoothing starts from the last command sent and releases as soon as the new policy target is reached. The 23 training and validation trials are archived separately from the 17 baseline evaluation trials. [Training commands, replay and validation results](v2/README.md) · [Dataset by purpose](https://huggingface.co/datasets/Appendix41/so101-wrist-teleop-full/tree/main/v2)
+The 23 training and validation trials are archived separately from the 17 baseline evaluation trials. [Training commands, replay and validation results](v2/README.md) · [Dataset by purpose](https://huggingface.co/datasets/Appendix41/so101-wrist-teleop-full/tree/main/v2)
+
+### Web console updates · Recording and labeling grasps
+
+The console now has buttons to hand control to RL Token and return it to π0.5 once the grasp is stable. Optional handover smoothing starts from the last command sent and ends when the command matches the new policy’s target. [View the policy console](#policy-console)
+
+The console saves each trial automatically. Operators can replay the wrist-camera frames, select the interval from final alignment through the first lift attempt, and label the first grip location and outcome. They can also revise a label or delete a trial. The screenshot shows the 23 grasps collected with frozen π0.5. Nine earned reward `1` and fourteen earned `0`.
+
+<p align="center"><a href="media/screens/grasp-trial-labels.png"><img src="media/screens/grasp-trial-labels.png" width="900" alt="23 grasp trials showing candy orientation, first grip location, grasp outcome and reward"></a></p>
 
 ### Real-Time Chunking
 

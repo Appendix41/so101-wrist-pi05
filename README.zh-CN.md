@@ -22,7 +22,7 @@ SO-101 通过一台腕部相机定位物体、抓取并放入容器。用主从�
 
 ### 模型操控台
 
-<p align="center"><a href="media/screens/policy-console.png"><img src="media/screens/policy-console.png" width="800" alt="模型操控台"></a></p>
+<p align="center"><a href="media/screens/policy-console.png"><img src="media/screens/policy-console.png" width="800" alt="SO-101 模型操控台，左侧为腕相机画面和 RL Token 接管、切回按钮，右侧为策略和运行模式"></a></p>
 
 ### 腕部相机采集台 · [启动说明](docs/RECORDING.md)
 
@@ -75,7 +75,15 @@ SO-101 通过一台腕部相机定位物体、抓取并放入容器。用主从�
 2. **用原遥操示范学视觉表示。** 第 `0–44` 条用于训练，把每帧的 256 个腕图特征压成一个 2,048 维 RL token，再重建原特征。第 `45–50` 条单独验证，重建 MSE 从第 500 步的 `0.4703` 降到第 2,000 步的 `0.3990`。
 3. **用新标注的试抓学动作。** 让冻结的 π0.5 自主执行 23 次，标出最后对准到首次试提的片段。中段抓稳记 `1`，端部、抓空或滑落记 `0`。按整次试抓拆成 18 条训练、5 条验证，共 665 / 195 个回放样本。Actor 结合视觉 token、六轴实测位置和 π0.5 的 10 步参考动作输出关节目标，离线完成 1,000 次双 Q 更新和 500 次 Actor 更新。
 
-真机上由操作者切换和切回策略。可选的交接平滑从上一条实际下发指令开始，一旦追上新策略的目标就退出。训练用的 23 条试抓与基线评估的 17 条分别归档。[训练命令、回放与验证结果](v2/README.md) · [同一数据集中的分类目录](https://huggingface.co/datasets/Appendix41/so101-wrist-teleop-full/tree/main/v2)
+训练用的 23 条试抓与基线评估的 17 条分别归档。[训练命令、回放与验证结果](v2/README.md) · [同一数据集中的分类目录](https://huggingface.co/datasets/Appendix41/so101-wrist-teleop-full/tree/main/v2)
+
+### 网页更新 · 试抓采集与标注
+
+模型操控台新增了「切换到 RL Token」和「抓稳了，切回 π0.5」两个按钮。勾选「仅交接时平滑」后，操控台从上一条已下发的指令开始过渡，下发指令与新策略的目标一致时就结束平滑。[查看模型操控台](#模型操控台)
+
+网页自动保存试抓记录。打开「查看 / 修改」可以回看腕相机画面，选取最后对准到首次试提的片段，标记首次夹持位置和抓取结果，也可以从列表删除记录。下图是冻结的 π0.5 采集的 23 条试抓，其中 9 条奖励为 `1`，14 条为 `0`。
+
+<p align="center"><a href="media/screens/grasp-trial-labels.png"><img src="media/screens/grasp-trial-labels.png" width="900" alt="23 条试抓记录，列出糖果摆位、首次夹持位置、抓取结果和奖励"></a></p>
 
 ### RTC 怎么接续动作
 
