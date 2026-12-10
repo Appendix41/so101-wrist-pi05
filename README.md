@@ -51,17 +51,21 @@ The fine-tuned π0.5 can lift an upright candy even when the gripper closes near
 | Upright candy · RTC off | First middle grasp held | Rate | Evidence |
 | :--- | ---: | ---: | :--- |
 | Fine-tuned π0.5 baseline | 11 / 17 | 64.7% | Individual labels. The other six grasps held the candy by an end. |
-| π0.5 + RL Token | 15 / 17 | 88.2% | Operator-reported hardware total. Five preserved handover records have no individual scores. |
+| π0.5 + RL Token | 15 / 17 | 88.2% | Operator-reported hardware total. The five replays below also have individual operator reviews. |
 
 Across 17 attempts per policy, the actor achieved **four more first middle grasps, a gain of 23.5 percentage points**. Scoring ends at the first lift attempt, before placement in the container.
 
 ### RL Token handover replays
 
-All five wrist-camera recordings cover the approach with π0.5, actor takeover and return to π0.5. The loops show the handovers. Click either preview for the full trial. The strip below the image identifies the policy at each recorded control step.
+The operator reviewed all five wrist-camera replays and marked the first four grasps successful and the fifth unsuccessful. Each preview spans the switch to RL Token and the return to π0.5. Click a preview for the full trial.
 
-| Trial 01 · handover smoothing off | Trial 04 · handover smoothing on |
+| 21:21:49 · Success | 21:31:34 · Success | 21:33:56 · Success |
+| :---: | :---: | :---: |
+| [![Trial 01, RL Token handover, success](media/loops/rl-token-01.webp)](media/clips/rl-token-01.mp4) | [![Trial 02, RL Token handover, success](media/loops/rl-token-02.webp)](media/clips/rl-token-02.mp4) | [![Trial 03, RL Token handover, success](media/loops/rl-token-03.webp)](media/clips/rl-token-03.mp4) |
+
+| 21:37:01 · Success | 21:38:30 · Failure |
 | :---: | :---: |
-| [![Trial 01 wrist view with the actor takeover marked](media/loops/rl-token-01.webp)](media/clips/rl-token-01.mp4) | [![Trial 04 wrist view with handover smoothing enabled](media/loops/rl-token-04.webp)](media/clips/rl-token-04.mp4) |
+| [![Trial 04, RL Token handover, success](media/loops/rl-token-04.webp)](media/clips/rl-token-04.mp4) | [![Trial 05, RL Token handover, failure](media/loops/rl-token-05.webp)](media/clips/rl-token-05.mp4) |
 
 [All five MP4s with takeover and return times](media/README.md#v2--rl-token)
 
@@ -71,7 +75,7 @@ All five wrist-camera recordings cover the approach with π0.5, actor takeover a
 2. **Learn a visual representation from the original demonstrations.** Use episodes `0–44` to compress 256 wrist-image features per frame into one 2,048-dimensional RL token and reconstruct the features. On episodes `45–50`, reconstruction MSE fell from `0.4703` at step 500 to `0.3990` at step 2,000.
 3. **Learn grasp actions from new scored trials.** Let frozen π0.5 run 23 grasps and mark final alignment through the first lift. A middle grasp held earns `1`, and an end grasp, miss or slip earns `0`. Split by whole trial into 18 for training and five for validation, yielding 665 and 195 replay transitions. The actor takes the visual token, six measured joint positions and a ten-step π0.5 reference. Offline training used 1,000 twin-Q updates and 500 actor updates.
 
-The operator switches to the actor and back on hardware. Optional smoothing starts from the last command sent and releases as soon as the new policy target is reached. The 23 training and validation trials are archived separately from the 17 baseline evaluation trials. [Training commands, replay and validation results](v2/README.md) · [Dataset by purpose](https://huggingface.co/datasets/Appendix41/so101-wrist-teleop-full/tree/v2/v2)
+The operator switches to the actor and back on hardware. Optional smoothing starts from the last command sent and releases as soon as the new policy target is reached. The 23 training and validation trials are archived separately from the 17 baseline evaluation trials. [Training commands, replay and validation results](v2/README.md) · [Dataset by purpose](https://huggingface.co/datasets/Appendix41/so101-wrist-teleop-full/tree/main/v2)
 
 ### Real-Time Chunking
 

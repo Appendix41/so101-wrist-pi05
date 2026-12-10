@@ -1,6 +1,6 @@
 # V2 · Upright candy grasps
 
-The SO-101 approaches with the V1 fine-tuned π0.5. At final alignment, the operator switches to a ten-step actor conditioned on a learned RL token. After the first lift the operator can return control to π0.5 to finish placement. The grasp comparison used a 30 Hz control loop with RTC off. [中文概览](../README.zh-CN.md#v2--rl-token-与实时动作分块rtc) · [Published trial groups](https://huggingface.co/datasets/Appendix41/so101-wrist-teleop-full/tree/v2/v2)
+The SO-101 approaches with the V1 fine-tuned π0.5. At final alignment, the operator switches to a ten-step actor conditioned on a learned RL token. After the first lift the operator can return control to π0.5 to finish placement. The grasp comparison used a 30 Hz control loop with RTC off. [中文概览](../README.zh-CN.md#v2--rl-token-与实时动作分块rtc) · [Published trial groups](https://huggingface.co/datasets/Appendix41/so101-wrist-teleop-full/tree/main/v2)
 
 ## Start with the scored replay
 
@@ -72,7 +72,7 @@ During packaging, training on the published NPZ arrays reproduced every tensor o
 
 The operator requests the actor for final alignment and returns control after the lift. The runner switches on a two-step boundary. The actor uses the current wrist frame, the measured joints and the unconsumed portion of the base reference. It executes the deterministic actor mean, using up to ten targets at a time and refreshing the reference when its 50 steps are consumed. Optional smoothing in either direction starts from the last command sent and releases on the first tick that reaches the new policy target. Per-chunk records separate model targets from encoder commands actually sent.
 
-To recompute the first actor plan of a preserved trial on GPU, use the paired SFT and Stage 1 checkpoints, the V1 training statistics and the actor trained above. The example prints the first decoded target and the largest absolute difference from the stored model plan. The five archived handovers contain switch timing and wrist frames. Individual reward labels are unavailable for these five. [Recorded handovers](https://huggingface.co/datasets/Appendix41/so101-wrist-teleop-full/tree/v2/v2/rl_token/evaluation)
+To recompute the first actor plan of a preserved trial on GPU, use the paired SFT and Stage 1 checkpoints, the V1 training statistics and the actor trained above. The example prints the first decoded target and the largest absolute difference from the stored model plan. The five archived handovers contain switch timing and wrist frames. The operator marked trials 01–04 as successes and trial 05 as a failure. The evaluation index stores these reviews as binary rewards. [Recorded handovers](https://huggingface.co/datasets/Appendix41/so101-wrist-teleop-full/tree/main/v2/rl_token/evaluation)
 
 ```bash
 hf download Appendix41/so101-wrist-teleop-full v2/rl_token/evaluation/trials.tar.gz \
