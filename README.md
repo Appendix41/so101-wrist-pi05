@@ -59,15 +59,15 @@ Across 17 attempts per policy, the actor achieved **four more first middle grasp
 
 The operator reviewed all five wrist-camera replays and marked the first four grasps successful and the fifth unsuccessful. Each preview spans the switch to RL Token and the return to π0.5. Click a preview for the full trial.
 
-| 21:21:49 · Success | 21:31:34 · Success | 21:33:56 · Success |
+| Trial 01 · Success | Trial 02 · Success | Trial 03 · Success |
 | :---: | :---: | :---: |
 | [![Trial 01, RL Token handover, success](media/loops/rl-token-01.webp)](media/clips/rl-token-01.mp4) | [![Trial 02, RL Token handover, success](media/loops/rl-token-02.webp)](media/clips/rl-token-02.mp4) | [![Trial 03, RL Token handover, success](media/loops/rl-token-03.webp)](media/clips/rl-token-03.mp4) |
 
-| 21:37:01 · Success | 21:38:30 · Failure |
+| Trial 04 · Success | Trial 05 · Failure |
 | :---: | :---: |
 | [![Trial 04, RL Token handover, success](media/loops/rl-token-04.webp)](media/clips/rl-token-04.mp4) | [![Trial 05, RL Token handover, failure](media/loops/rl-token-05.webp)](media/clips/rl-token-05.mp4) |
 
-[All five MP4s with takeover and return times](media/README.md#v2--rl-token)
+[Watch all five full replays](media/README.md#v2--rl-token)
 
 ### Training the RL Token
 

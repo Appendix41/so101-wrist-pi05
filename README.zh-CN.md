@@ -59,15 +59,15 @@ SO-101 通过一台腕部相机定位物体、抓取并放入容器。用主从�
 
 操作者逐条确认了这 5 条腕相机回放，前 4 条成功，最后 1 条失败。每段预览都包含 RL Token 接管和切回 π0.5 的时刻，点开可看完整试抓。
 
-| 21:21:49 · 成功 | 21:31:34 · 成功 | 21:33:56 · 成功 |
+| 样本 01 · 成功 | 样本 02 · 成功 | 样本 03 · 成功 |
 | :---: | :---: | :---: |
 | [![样本 01，RL Token 成功回放](media/loops/rl-token-01.webp)](media/clips/rl-token-01.mp4) | [![样本 02，RL Token 成功回放](media/loops/rl-token-02.webp)](media/clips/rl-token-02.mp4) | [![样本 03，RL Token 成功回放](media/loops/rl-token-03.webp)](media/clips/rl-token-03.mp4) |
 
-| 21:37:01 · 成功 | 21:38:30 · 失败 |
+| 样本 04 · 成功 | 样本 05 · 失败 |
 | :---: | :---: |
 | [![样本 04，RL Token 成功回放](media/loops/rl-token-04.webp)](media/clips/rl-token-04.mp4) | [![样本 05，RL Token 失败回放](media/loops/rl-token-05.webp)](media/clips/rl-token-05.mp4) |
 
-[全部 5 条 MP4、接管与切回时间](media/README.md#v2--rl-token)
+[查看全部 5 条完整回放](media/README.md#v2--rl-token)
 
 ### RL Token 怎么训练
 
