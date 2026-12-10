@@ -55,6 +55,16 @@ The fine-tuned π0.5 can lift an upright candy even when the gripper closes near
 
 Across 17 attempts per policy, the actor achieved **four more first middle grasps, a gain of 23.5 percentage points**. Scoring ends at the first lift attempt, before placement in the container.
 
+### RL Token handover replays
+
+All five wrist-camera recordings cover the approach with π0.5, actor takeover and return to π0.5. The loops show the handovers. Click either preview for the full trial. The strip below the image identifies the policy at each recorded control step.
+
+| Trial 01 · handover smoothing off | Trial 04 · handover smoothing on |
+| :---: | :---: |
+| [![Trial 01 wrist view with the actor takeover marked](media/loops/rl-token-01.webp)](media/clips/rl-token-01.mp4) | [![Trial 04 wrist view with handover smoothing enabled](media/loops/rl-token-04.webp)](media/clips/rl-token-04.mp4) |
+
+[All five MP4s with takeover and return times](media/README.md#v2--rl-token)
+
 ### Training the RL Token
 
 1. **Start from the V1 checkpoint.** Freeze the vision-language model and action expert from step 5,000 of the π0.5 fine-tune.
